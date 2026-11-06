@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "219857635618",
+    "project_id": "devlife-c3a4f",
+    "storage_bucket": "devlife-c3a4f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:219857635618:android:e766605ced8350b68b3d7b",
+        "android_client_info": {
+          "package_name": "com.dev.life"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "219857635618-1acb2dvkee0lq5kej6mnq4lhrf8hgkub.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dev.life",
+            "certificate_hash": "3f570f3b76a683281d134ff24725a38254dd901d"
+          }
+        },
+        {
+          "client_id": "219857635618-7tg7c5s1rpe3t1v358sh67qt1scae7bm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFpmQvgSTQw_v-NCoglY93ySQXjYkixYc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "219857635618-7tg7c5s1rpe3t1v358sh67qt1scae7bm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

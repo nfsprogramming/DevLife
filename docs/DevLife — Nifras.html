@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DevLife — Nifras</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{--lime:#D4F06B;--ink:#111;--bg:#F4F4F1;--mut:#6B6B73;--line:#EEEEE9;--pg:#E6E6E1;--pt:#111;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pg:#161612;--pt:#eee}}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--pg);font:14px Inter,system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.cap{color:var(--pt);font-size:13px;opacity:.7;text-align:center;padding:0 12px}
+.ph{width:min(393px,100vw);height:min(852px,calc(100dvh - 50px));background:var(--bg);border-radius:40px;position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+@media(max-width:430px){.ph{border-radius:0;height:calc(100dvh - 40px)}}
+#v{height:100%;overflow-y:auto;padding:14px 18px 100px;display:flex;flex-direction:column;gap:11px;scrollbar-width:none}#v::-webkit-scrollbar{display:none}#v>*{flex:none}
+button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.c{background:#fff;border-radius:22px;padding:12px 14px}.k{background:var(--ink);color:#fff;border-radius:26px;padding:16px}
+.t{font-size:24px;font-weight:700;margin:0}.h{font-weight:600;font-size:16px;margin:0}.b{font-weight:600}.m{color:var(--mut);font-size:12px}.k .m{color:#B9B9C0}
+.r{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.g{display:flex;gap:10px}.f1{flex:1;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.chip{padding:8px 14px;border-radius:99px;background:#fff;border:0;white-space:nowrap;font-size:13px}.on{background:var(--lime)!important;font-weight:600}
+.btn{background:var(--ink);color:var(--lime);border:0;border-radius:99px;height:46px;font-weight:600;font-size:15px;width:100%}
+.lim{background:var(--lime);color:var(--ink);border:0;border-radius:99px;padding:9px 14px;font-weight:600;font-size:13px}.wh{background:#fff;border:0;border-radius:99px;padding:9px 14px;font-weight:600;font-size:13px}
+.cb{width:22px;height:22px;border-radius:7px;border:2px solid #A9A9B0;background:none;flex:none;padding:0;font-size:13px;line-height:18px;font-weight:700}.cbd{background:var(--lime);border-color:var(--lime)}
+.ic{width:40px;height:40px;border-radius:14px;background:var(--ink);color:var(--lime);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none}
+.ib{width:38px;height:38px;border-radius:50%;background:#fff;border:0;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
+.bar{height:6px;border-radius:9px;background:var(--ink);overflow:hidden}.bar i{display:block;height:6px;background:var(--lime);transition:width .4s}.k .bar{background:#3A3A3A}
+.p{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--ink);color:#fff}.pm{background:var(--lime);color:var(--ink)}.pl{background:none;border:1px solid #A9A9B0;color:#555}
+.srch{height:44px;border-radius:99px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 14px}.srch input{border:0;background:none;font:inherit;flex:1;outline:0;min-width:0}
+.stat{flex:1;background:#fff;border-radius:18px;padding:10px}.stat b{font-size:20px;font-weight:700;display:block}.stat span{font-size:11px;color:var(--mut)}
+.nav{position:absolute;left:18px;right:18px;bottom:20px;height:64px;background:#fff;border-radius:99px;display:flex;justify-content:space-around;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.nav button{width:46px;height:46px;border-radius:50%;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0;color:#8A8A93}.nav .a{background:var(--lime);color:var(--ink)}
+.seg{display:flex;background:#fff;border-radius:99px;padding:4px}.seg button{flex:1;border:0;border-radius:99px;background:none;height:34px;font-size:13px}
+.row{padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--bg);color:#555}.bdg{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px dashed var(--mut);color:#444;background:none;white-space:nowrap}
+.act{border:0;background:var(--bg);border-radius:99px;padding:6px 11px;font-weight:600;font-size:12px;text-decoration:none;color:var(--ink)}
+.x{border:0;background:none;color:#A9A9B0;font-size:16px;padding:0 4px}.click{cursor:pointer}
+.sh{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:5}.sh>div{background:var(--bg);width:100%;border-radius:28px 28px 0 0;padding:18px;display:flex;flex-direction:column;gap:10px;max-height:85%;overflow-y:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}@media(prefers-reduced-motion:reduce){.sh>div{animation:none}.bar i{transition:none}}
+.in{width:100%;border:0;background:#fff;border-radius:16px;padding:12px 14px;font:inherit}textarea.in{min-height:90px;resize:vertical}
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--lime);padding:9px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:9;white-space:nowrap}
+input[type=range]{width:100%;accent-color:#111}
+</style></head><body>
+<div class="ph"><div id="v"></div><nav class="nav" id="nav" aria-label="Main"></nav><div id="ov"></div><div id="tt"></div></div>
+<div class="cap">DevLife — Plan your life. Build your future.</div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='devlife-nifras-v1',GH='https://github.com/nfsprogramming/';
+const P=(id,n,sub,stack,st,pct,repo,d)=>({id,n,sub,stack,st,pct,repo,d,up:Date.now()-id*3600e3*7});
+const D={
+tasks:[
+{id:1,t:'Wire Ollama into the FRIDAY tool server',w:'Today',time:'10:00 AM',cat:'Build',pri:'High',done:0},
+{id:2,t:'Review AI & DS notes',w:'Today',time:'1:30 PM',cat:'Study',pri:'Medium',done:0},
+{id:3,t:'Polish Techaa Purinjikoo lesson cards',w:'Tomorrow',time:'',cat:'Flutter',pri:'High',done:0},
+{id:4,t:'Sketch Folio reader screens',w:'Upcoming',time:'',cat:'Design',pri:'Medium',done:0},
+{id:5,t:'Push StudyMate AI PRO updates',w:'Today',time:'7:00 AM',cat:'Dev',pri:'Low',done:1}],
+projects:[
+P(1,'F.R.I.D.A.Y','Local zero-cloud AI assistant','Tauri · React · Ollama','Active',55,'','Runs Qwen2.5-7B through Ollama. Voice in/out with faster-whisper, Piper and OpenWakeWord, plus a FastMCP tool server.'),
+P(2,'StudyMate AI PRO','AI study platform','FastAPI · React','Active',70,'StudyMate-AI','Google Classroom and Drive sync, NVIDIA NIM models, 15 languages.'),
+P(3,'SattamAI v5','Tamil-English legal assistant','AI · NLP','Active',60,'','Bilingual legal help for Tamil Nadu citizens.'),
+P(4,'Techaa Purinjikoo','Tanglish tech education','Flutter','Active',50,'Techaa-Purinjikoo','Learn tech in Tamil-English with a coffee-and-code look.'),
+P(5,'Solar Flare Forecasting','Aditya-L1 X-ray nowcasting','Python · LSTM','Active',65,'Solar-flare-forecasting-nowcasting-using-Aditya-L1-X-ray-data','LSTM, CNN-LSTM and Transformer models on GOES XRS data.'),
+P(6,'Ingredient Scanner','OCR Trust Score for food labels','Flutter · Go · Claude API','Planned',20,'','Scan an ingredient list and get a Trust Score built for Indian food.'),
+P(7,'Fresh Meat Market','Cash-on-delivery meat app','Flutter','Planned',15,'','Halal, hygienic cuts from local providers. Fly-to-bag cart animation and live tracking.'),
+P(8,'Folio','Minimal PDF book reader','Flutter','Planned',10,'','Upload a PDF and read it like Apple Books: page turns, paper colors, font size.'),
+P(9,'AURA','Offline AI health screening','TFLite · MobileNetV2','Planned',5,'','Dark teal HUD look, MFCC audio classification, no cloud.'),
+P(10,'ParkingSpot','Smart parking reservations','MERN','Completed',100,'Smart-Parking-System','QR check-in and check-out, built in an 8-hour hackathon.')],
+deps:[
+{id:1,n:'StudyMate AI PRO',pl:'GitHub',url:GH+'StudyMate-AI',st:'Not set'},
+{id:2,n:'Techaa Purinjikoo',pl:'GitHub',url:GH+'Techaa-Purinjikoo',st:'Not set'},
+{id:3,n:'Smart-Share',pl:'GitHub',url:GH+'Smart-Share',st:'Not set'},
+{id:4,n:'DonateHub',pl:'GitHub',url:GH+'DonateHub',st:'Not set'}],
+notes:[
+{id:1,t:'Rust for Tauri roadmap',b:'Ownership, async, then IPC commands',tag:'Study',d:'Today'},
+{id:2,t:'App ideas',b:'Folio reader, meat market app, AURA',tag:'Ideas',d:'Yesterday'},
+{id:3,t:'Deployment checklist',b:'Build, env vars, test the live URL',tag:'Dev',d:'Mon'}],
+goals:[{n:'Ship F.R.I.D.A.Y v1',p:55},{n:'Launch StudyMate AI PRO',p:70},{n:'Learn Rust for Tauri',p:35}],
+log:[],done:12,
+};
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=S||D;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const log=m=>{S.log.unshift({m,t:Date.now()});S.log=S.log.slice(0,12)};
+let tab='home',F={task:'All',proj:'All',kit:'All',dep:'All',ws:'Notes'},Q={task:'',proj:''};
+const ic={home:'<path d="M4 11l8-7 8 7v9H4z"/>',tasks:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/>',projects:'<path d="M3 7h6l2 2h10v10H3z"/>',kits:'<path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 15-4 16 0"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',bell:'<path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15zM10 21h4"/>',cloud:'<path d="M7 18a4 4 0 010-8 5 5 0 019.5 1A3.5 3.5 0 0116.5 18z"/>'};
+const svg=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
+const ab=s=>s.replace(/[^A-Za-z]/g,'').slice(0,2).replace(/^./,c=>c.toUpperCase());
+const ago=t=>{const m=(Date.now()-t)/6e4;return m<2?'just now':m<60?Math.round(m)+' min ago':m<1440?Math.round(m/60)+'h ago':m<2880?'yesterday':Math.round(m/1440)+' days ago'};
+const pc=p=>p==='High'?'':p==='Medium'?'pm':'pl';
+const chips=(g,arr)=>`<div class="chips">${arr.map(x=>`<button class="chip ${F[g]===x?'on':''}" data-a="chip" data-g="${g}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+const srch=(id,ph)=>`<label class="srch">${svg('search',18)}<input id="${id}" placeholder="${ph}" aria-label="${ph}" value="${esc(Q[id]||'')}"></label>`;
+const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+const head=(t,sub,right='')=>`<div class="r sp"><div><h1 class="t">${t}</h1>${sub?`<div class="m">${sub}</div>`:''}</div><div class="g">${right}</div></div>`;
+const toast=m=>{const e=document.createElement('div');e.className='toast';e.textContent=m;e.setAttribute('role','status');$('#tt').replaceChildren(e);setTimeout(()=>e.remove(),1800)};
+const copy=async(s,m='Copied')=>{try{await navigator.clipboard.writeText(s);toast(m)}catch(e){toast('Copy blocked — select it manually')}};
+
+const taskRow=t=>`<div class="row r"><button class="cb ${t.done?'cbd':''}" data-a="tog" data-id="${t.id}" aria-label="${t.done?'Mark not done':'Mark done'}">${t.done?'✓':''}</button><div class="f1"><div class="b" ${t.done?'style="text-decoration:line-through;color:var(--mut)"':''}>${esc(t.t)}</div><div class="m">${esc(t.w)}${t.time?', '+esc(t.time):''} · ${esc(t.cat)}</div></div><span class="p ${pc(t.pri)}">${t.pri}</span><button class="x" data-a="del" data-id="${t.id}" aria-label="Delete task">×</button></div>`;
+const tasksFiltered=()=>S.tasks.filter(t=>{const f=F.task;return(f==='All'||(f==='Today'&&t.w==='Today')||(f==='Upcoming'&&t.w!=='Today'&&!t.done)||(f==='Completed'&&t.done))&&t.t.toLowerCase().includes((Q.task||'').toLowerCase())});
+const projCard=p=>`<div class="c click" data-a="proj" data-id="${p.id}" tabindex="0" role="button"><div class="r"><div class="ic">${ab(p.n)}</div><div class="f1"><div class="b">${esc(p.n)}</div><div class="m">${esc(p.stack)} · ${p.st}</div></div><span class="m">${p.pct}%</span></div><div style="margin-top:8px">${bar(p.pct)}</div><div class="m" style="margin-top:4px">Updated ${ago(p.up)}</div></div>`;
+const projFiltered=()=>S.projects.filter(p=>(F.proj==='All'||p.st===F.proj)&&(p.n+p.sub+p.stack).toLowerCase().includes((Q.proj||'').toLowerCase()));
+const projList=()=>{const l=projFiltered();const hero=l.find(p=>p.st==='Active');return(hero?`<div class="k"><span class="p pm">${esc(hero.stack.split(' · ')[0])}</span><div class="h" style="font-size:19px;margin-top:8px">${esc(hero.n)}</div><div class="m">${esc(hero.sub)}</div><div style="margin:12px 0 6px">${bar(hero.pct)}</div><div class="r sp"><span class="m">${hero.pct}% · ${hero.st}</span><button class="lim" data-a="proj" data-id="${hero.id}">Open project</button></div></div>`:'')+(l.filter(p=>p!==hero).map(projCard).join('')||(hero?'':'<div class="c m">No projects here yet. Tap + to start one.</div>'))};
+
+const V={
+home(){const h=new Date().getHours(),T=S.tasks.filter(t=>t.w==='Today'),dn=T.filter(t=>t.done).length,act=S.projects.filter(p=>p.st==='Active');
+return head(`${h<12?'Good morning':h<18?'Good afternoon':'Good evening'}, Nifras`,'Make today count.',`<button class="ib" data-a="toast" data-m="No new notifications" aria-label="Notifications">${svg('bell')}</button>`)+
+`<div class="c r sp" style="padding:10px 14px"><span class="b">${new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</span><span class="r m">Today ${T.length?Math.round(dn/T.length*100):0}%<span style="width:80px">${bar(T.length?dn/T.length*100:0)}</span></span></div>
+<div class="g"><div class="stat"><b>${T.length}</b><span>Tasks today</span></div><div class="stat"><b>${dn}</b><span>Completed</span></div><div class="stat"><b>${act.length}</b><span>Active projects</span></div><div class="stat"><b>${S.tasks.filter(t=>t.w!=='Today'&&!t.done).length}</b><span>Upcoming</span></div></div>
+<div class="r sp"><h2 class="h">Today's focus</h2><span class="m">${dn} of ${T.length}</span></div><div class="c" style="padding:2px 14px">${T.map(taskRow).join('')||'<div class="row m">Nothing planned today. Add a task.</div>'}</div>
+<div class="h">Continue building</div><div class="g" style="overflow-x:auto;scrollbar-width:none">${act.slice(0,5).map(p=>`<div class="c click" style="width:140px;flex:none" data-a="proj" data-id="${p.id}" tabindex="0" role="button"><div class="ic" style="width:34px;height:34px;border-radius:12px">${ab(p.n)}</div><div class="b" style="margin:8px 0 6px;font-size:13px;height:34px">${esc(p.n)}</div>${bar(p.pct)}<div class="m" style="margin-top:4px">${esc(p.stack.split(' · ')[0])} · ${p.pct}%</div></div>`).join('')}</div>
+<div class="g"><button class="btn" style="width:auto;padding:0 16px;height:42px;font-size:13px" data-a="go" data-t="tasks">+ Add task</button><button class="wh" data-a="newproj">New project</button><button class="wh" data-a="newnote">Quick note</button></div>`},
+tasks(){const l=tasksFiltered(),d=S.tasks.filter(t=>t.done).length,n=S.tasks.length;
+return head('My Tasks','',`<button class="ib" style="background:var(--lime)" data-a="focus" aria-label="Add task">${svg('plus')}</button>`)+srch('task','Search your tasks...')+chips('task',['All','Today','Upcoming','Completed'])+
+`<div class="c"><div class="r sp"><span class="b">${d} of ${n} completed</span><span class="m">${n?Math.round(d/n*100):0}%</span></div><div style="margin-top:8px">${bar(n?d/n*100:0)}</div></div><div class="c" style="padding:2px 14px" id="list">${l.map(taskRow).join('')||'<div class="row m">No tasks match. Try another filter.</div>'}</div>
+<div class="g"><input class="in f1" id="nt" placeholder="New task, e.g. Fix login bug" aria-label="New task"><select class="in" id="np" style="width:auto" aria-label="Priority"><option>High</option><option selected>Medium</option><option>Low</option></select></div><button class="btn" data-a="addtask">+ Add task</button>`},
+projects(){return head('My Projects','',`<button class="ib" style="background:var(--lime)" data-a="newproj" aria-label="New project">${svg('plus')}</button>`)+srch('proj','Search projects...')+chips('proj',['All','Active','Planned','Completed'])+`<div id="list" style="display:flex;flex-direction:column;gap:11px">${projList()}</div>`},
+kits(){const K=[['Fl','Flutter Starter','Mobile','flutter create --org dev.nfs my_app'],['Re','React + Vite','Web','npm create vite@latest my-app -- --template react'],['Ta','Tauri + Rust','Desktop','npm create tauri-app@latest'],['Py','FastAPI','Backend','pip install fastapi uvicorn && uvicorn main:app --reload'],['No','Node.js API','Backend','npm init -y && npm i express'],['Ol','Local AI (Ollama)','AI & ML','ollama run qwen2.5:7b'],['Gt','Git Toolkit','Workflow','git status -sb && git log --oneline -5']];
+const cats=['All',...new Set(K.map(k=>k[2]))];
+return head('Developer Hub','Everything you need to build and ship.')+chips('kit',cats)+
+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${K.filter(k=>F.kit==='All'||k[2]===F.kit).map(k=>`<button class="c r" style="padding:10px;border:0;text-align:left" data-a="copy" data-s="${esc(k[3])}" data-m="${k[1]} command copied"><div class="ic">${k[0]}</div><div class="f1"><div class="b" style="font-size:13px">${k[1]}</div><div class="m" style="font-size:11px">${k[2]} · tap to copy</div></div></button>`).join('')}</div>
+<h2 class="h">Deployment shortcuts</h2><div class="g"><button class="k f1 r sp" style="border:0;padding:12px 14px;color:#fff" data-a="go" data-t="deploy"><span class="b">Deployments</span><span class="m">${S.deps.length} saved</span></button><a class="k f1 r sp" style="text-decoration:none;color:#fff;padding:12px 14px" href="${GH.slice(0,-1)}" target="_blank" rel="noopener"><span class="b">GitHub</span><span class="m">nfsprogramming</span></a></div>
+<h2 class="h">Quick utilities</h2><div class="g"><button class="c f1" style="padding:12px;border:0;font-weight:600;font-size:12px" data-a="json">JSON formatter</button><button class="c f1" style="padding:12px;border:0;font-weight:600;font-size:12px" data-a="newnote">Code snippet note</button></div>`},
+deploy(){const L=S.deps.filter(d=>F.dep==='All'||d.pl===F.dep);
+return head('Deployments','Your apps, links and services in one place.',`<button class="ib" style="background:var(--lime)" data-a="dep" data-id="0" aria-label="Add deployment">${svg('plus')}</button>`)+
+`<div class="seg">${['All','Vercel','Render','GitHub'].map(x=>`<button class="${F.dep===x?'on':''}" data-a="chip" data-g="dep" data-v="${x}">${x}</button>`).join('')}</div>
+<div class="g"><div class="stat"><b style="font-size:17px">${S.deps.length}</b><span>Saved apps</span></div><div class="stat"><b style="font-size:17px">${S.deps.filter(d=>d.st==='Live').length}</b><span>Live</span></div><div class="stat"><b style="font-size:17px">Manual</b><span>Status set by you</span></div></div>
+${L.map(d=>`<div class="c"><div class="r sp"><span class="b">${esc(d.n)}</span><button class="bdg" data-a="dstat" data-id="${d.id}" title="Tap to change status">${d.st}</button></div><div class="m" style="margin:2px 0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.url||'No URL yet')} · ${d.pl}</div><div class="g"><a class="act" href="${esc(d.url||'#')}" target="_blank" rel="noopener">Open link</a><button class="act" data-a="dep" data-id="${d.id}">Edit</button><button class="act" data-a="copy" data-s="${esc(d.url)}" data-m="URL copied">Copy URL</button></div></div>`).join('')||'<div class="c m">Nothing saved for this platform. Tap + to add one.</div>'}
+<button class="btn" data-a="dep" data-id="0">+ Add deployment</button>`},
+me(){const w=F.ws;let body='';
+if(w==='Notes')body=`<div class="r sp"><h2 class="h">Notes</h2><button class="lim" data-a="newnote">+ New note</button></div><div class="c" style="padding:2px 14px">${S.notes.map(n=>`<div class="row"><div class="r sp"><span class="b">${esc(n.t)}</span><span class="m">${esc(n.d)}</span><button class="x" data-a="delnote" data-id="${n.id}" aria-label="Delete note">×</button></div><div class="m" style="margin:2px 0 5px">${esc(n.b)}</div><span class="tag">${esc(n.tag)}</span></div>`).join('')||'<div class="row m">No notes yet.</div>'}</div>`;
+if(w==='Goals')body=`<div class="r sp"><h2 class="h">Goals</h2><button class="lim" data-a="newgoal">+ Add goal</button></div>${S.goals.map((g,i)=>`<button class="c" style="border:0;text-align:left" data-a="goal" data-i="${i}"><div class="r sp"><span class="b">${esc(g.n)}</span><span class="m">${g.p}% · tap +10</span></div><div style="margin-top:8px">${bar(g.p)}</div></button>`).join('')}`;
+if(w==='Activity')body=`<h2 class="h">Activity</h2><div class="c" style="padding:2px 14px">${S.log.map(l=>`<div class="row r sp"><span>${esc(l.m)}</span><span class="m">${ago(l.t)}</span></div>`).join('')||'<div class="row m">Complete a task or update a project and it shows up here.</div>'}</div>`;
+return head('My Workspace','')+`<div class="c"><div class="r"><div class="ic" style="width:44px;height:44px;border-radius:50%;font-size:14px">NF</div><div class="f1"><div class="h">Nifras</div><div class="m">AI & Data Science student · Solo developer</div></div><a class="act" href="${GH.slice(0,-1)}" target="_blank" rel="noopener">GitHub</a></div><div class="m" style="margin-top:10px;background:var(--bg);border-radius:14px;padding:8px 12px">Goal: ship every idea from concept to deployment. Tamil Nadu, India.</div></div>
+<div class="seg">${['Notes','Goals','Activity'].map(x=>`<button class="${w===x?'on':''}" data-a="chip" data-g="ws" data-v="${x}">${x}</button>`).join('')}</div>${body}
+<div class="g"><div class="stat"><b style="font-size:17px">${S.done}</b><span>Tasks done</span></div><div class="stat"><b style="font-size:17px">${S.projects.filter(p=>p.st==='Active').length}</b><span>Active projects</span></div><div class="stat"><b style="font-size:17px">${S.deps.length}</b><span>Deployments</span></div></div>`}
+};
+const NAV=[['home','Home'],['tasks','Tasks'],['projects','Projects'],['kits','Dev Kits'],['me','Workspace']];
+function render(){const t=tab==='deploy'?'kits':tab;$('#nav').innerHTML=NAV.map(([k,l])=>`<button class="${k===t?'a':''}" data-a="go" data-t="${k}" aria-label="${l}" ${k===t?'aria-current="page"':''}>${svg(k==='me'?'me':k)}</button>`).join('');$('#v').innerHTML=V[tab]();bindSearch()}
+function bindSearch(){['task','proj'].forEach(k=>{const e=$('#'+k);if(e)e.oninput=()=>{Q[k]=e.value;$('#list').innerHTML=k==='task'?(tasksFiltered().map(taskRow).join('')||'<div class="row m">No tasks match.</div>'):projList()}})}
+function sheet(title,html,onOk,okLabel='Save'){const o=$('#ov');o.innerHTML=`<div class="sh" role="dialog" aria-label="${esc(title)}"><div><div class="r sp"><h2 class="h">${esc(title)}</h2><button class="x" data-a="close" aria-label="Close">×</button></div>${html}${onOk?`<button class="btn" id="ok">${okLabel}</button>`:''}</div></div>`;const ok=$('#ok');if(ok)ok.onclick=()=>{if(onOk()!==false)close()};const f=o.querySelector('input,textarea');if(f)f.focus()}
+const close=()=>{$('#ov').innerHTML=''};
+const fld=(id,ph,v='',ta)=>ta?`<textarea class="in" id="${id}" placeholder="${ph}" aria-label="${ph}">${esc(v)}</textarea>`:`<input class="in" id="${id}" placeholder="${ph}" aria-label="${ph}" value="${esc(v)}">`;
+const val=id=>$('#'+id).value.trim();
+const A={
+go:d=>{tab=d.t;render();$('#v').scrollTop=0},
+chip:d=>{F[d.g]=d.v;render()},
+toast:d=>toast(d.m),copy:d=>copy(d.s,d.m),close,
+tog:d=>{const t=S.tasks.find(t=>t.id==d.id);t.done=t.done?0:1;S.done+=t.done?1:-1;if(t.done)log('Completed: '+t.t);save();render()},
+del:d=>{S.tasks=S.tasks.filter(t=>t.id!=d.id);save();render()},
+focus:()=>{const e=$('#nt');if(e)e.focus();else{tab='tasks';render();$('#nt').focus()}},
+addtask:()=>{const t=val('nt');if(!t)return toast('Type a task first');S.tasks.unshift({id:Date.now(),t,w:'Today',time:'',cat:'Dev',pri:$('#np').value,done:0});log('Added task: '+t);save();render()},
+proj:d=>{const p=S.projects.find(p=>p.id==d.id);sheet(p.n,`<div class="m">${esc(p.sub)} · ${esc(p.stack)}</div><div>${esc(p.d)}</div><label class="m">Progress: <b id="pv">${p.pct}%</b></label><input type="range" id="pr" min="0" max="100" step="5" value="${p.pct}"><select class="in" id="ps" aria-label="Status">${['Active','Planned','Completed'].map(s=>`<option ${s===p.st?'selected':''}>${s}</option>`).join('')}</select>${p.repo?`<a class="act" style="align-self:flex-start" href="${GH+p.repo}" target="_blank" rel="noopener">View repo on GitHub</a>`:''}`,()=>{p.pct=+$('#pr').value;p.st=$('#ps').value;if(p.pct==100)p.st='Completed';p.up=Date.now();log(`Updated ${p.n} to ${p.pct}%`);save();render()});$('#pr').oninput=e=>$('#pv').textContent=e.target.value+'%'},
+newproj:()=>sheet('New project',fld('a','Project name')+fld('b','Stack, e.g. Flutter · Firebase')+`<select class="in" id="c" aria-label="Status"><option>Planned</option><option>Active</option></select>`,()=>{const n=val('a');if(!n){toast('Name your project');return false}S.projects.unshift(P(Date.now(),n,'New project',val('b')||'—',$('#c').value,0,'',''));S.projects[0].up=Date.now();log('Started project: '+n);save();tab='projects';render()},'Create project'),
+newnote:()=>sheet('New note',fld('a','Title')+fld('b','Write it down...','',1)+fld('c','Tag, e.g. Ideas'),()=>{const t=val('a');if(!t){toast('Add a title');return false}S.notes.unshift({id:Date.now(),t,b:val('b'),tag:val('c')||'Note',d:'Today'});log('Saved note: '+t);save();tab='me';F.ws='Notes';render()},'Save note'),
+delnote:d=>{S.notes=S.notes.filter(n=>n.id!=d.id);save();render()},
+newgoal:()=>sheet('New goal',fld('a','What do you want to achieve?'),()=>{const n=val('a');if(!n)return false;S.goals.push({n,p:0});save();render()},'Add goal'),
+goal:d=>{const g=S.goals[d.i];g.p=g.p>=100?0:Math.min(100,g.p+10);if(g.p==100)log('Goal reached: '+g.n);save();render()},
+dstat:d=>{const x=S.deps.find(x=>x.id==d.id),o=['Not set','Building','Live','Down'];x.st=o[(o.indexOf(x.st)+1)%4];save();render()},
+dep:d=>{const x=S.deps.find(x=>x.id==d.id)||{n:'',pl:'Vercel',url:'',st:'Not set'};sheet(d.id==0?'Add deployment':'Edit deployment',fld('a','App name',x.n)+fld('b','https://your-app.vercel.app',x.url)+`<select class="in" id="c" aria-label="Platform">${['Vercel','Render','GitHub'].map(s=>`<option ${s===x.pl?'selected':''}>${s}</option>`).join('')}</select>`,()=>{if(!val('a')){toast('Add a name');return false}Object.assign(x,{n:val('a'),url:val('b'),pl:$('#c').value});if(d.id==0){x.id=Date.now();S.deps.unshift(x)}save();render()})},
+json:()=>{sheet('JSON formatter',fld('a','Paste JSON here','',1)+`<pre id="o" class="m" style="white-space:pre-wrap;margin:0"></pre>`,()=>{try{const s=JSON.stringify(JSON.parse($('#a').value),null,2);$('#a').value=s;copy(s,'Formatted and copied')}catch(e){$('#o').textContent='Invalid JSON: '+e.message}return false},'Format and copy')}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a]){if(b.tagName==='A')return;A[b.dataset.a](b.dataset)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nt')A.addtask();if(e.key==='Escape')close();if((e.key==='Enter'||e.key===' ')&&e.target.matches('.click')){e.preventDefault();e.target.click()}});
+render();
+</script></body></html>
